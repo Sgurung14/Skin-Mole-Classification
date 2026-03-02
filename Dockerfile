@@ -16,6 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt && pip install "dvc[s3]"
 
+COPY .git ./.git
 COPY .dvc ./.dvc
 COPY dvc.yaml dvc.lock ./
 COPY src ./src

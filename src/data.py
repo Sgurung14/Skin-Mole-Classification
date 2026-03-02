@@ -25,6 +25,7 @@ def build_datasets(
     test_size = int(total_size * testing_split)
     val_size = int(total_size * validation_split)
 
+    # Split the dataset into training, validation, and testing sets
     test_ds = full_dataset.take(test_size)
     remaining = full_dataset.skip(test_size)
     val_ds = remaining.take(val_size)
