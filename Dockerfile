@@ -25,7 +25,7 @@ COPY models ./models
 
 EXPOSE 8000
 
-CMD ["sh", "-c", ": \"${DAGSHUB_USER:?DAGSHUB_USER is required}\" && : \"${DAGSHUB_TOKEN:?DAGSHUB_TOKEN is required}\" && mkdir -p \"$(dirname \"$MODEL_FILE\")\" && dvc get \"$DVC_REPO_URL\" \"$MODEL_FILE\" --rev \"$DVC_GET_REV\" -o \"$MODEL_FILE\" --remote-config access_key_id=\"$DAGSHUB_USER\" --remote-config secret_access_key=\"$DAGSHUB_TOKEN\" && exec uvicorn src.app:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", ": \"${DAGSHUB_USER:?DAGSHUB_USER is required}\" && : \"${DAGSHUB_TOKEN:?DAGSHUB_TOKEN is required}\" && git config --global url.\"https://${DAGSHUB_USER}:${DAGSHUB_TOKEN}@dagshub.com/\".insteadOf \"https://dagshub.com/\" && mkdir -p \"$(dirname \"$MODEL_FILE\")\" && dvc get \"$DVC_REPO_URL\" \"$MODEL_FILE\" --rev \"$DVC_GET_REV\" -o \"$MODEL_FILE\" --remote-config access_key_id=\"$DAGSHUB_USER\" --remote-config secret_access_key=\"$DAGSHUB_TOKEN\" && exec uvicorn src.app:app --host 0.0.0.0 --port ${PORT:-8000}"]
 
 #docker build -t skin-mole-api .
 #docker run --rm -p 8000:8000 skin-mole-api
