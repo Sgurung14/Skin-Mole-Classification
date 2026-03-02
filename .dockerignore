@@ -17,5 +17,8 @@ frontend/
 *.ipynb
 
 # DVC / dataset caches
-.dvc/
+.dvc/cache/
+.dvc/tmp/
 data/
+models/*.keras
+models/*.h5

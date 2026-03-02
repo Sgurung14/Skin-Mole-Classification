@@ -83,6 +83,7 @@ def main():
     )
 
     model = tf.keras.models.load_model(model_path, compile=False)
+    base_model_name = "MobileNetV2"
 
     # Collect predictions
     y_true = []
@@ -124,7 +125,8 @@ def main():
 
     # Log to MLflow (attach to a new run, or you can link by tags)
     with mlflow.start_run(run_name="evaluate"):
-        set_common_mlflow_tags({"tracking": "dagshub" if using_dagshub else "local", "stage": "evaluate"})
+        set_common_mlflow_tags({"tracking": "dagshub" if using_dagshub else "local", "stage": "evaluate", "base_model": base_model_name})
+        mlflow.log_param("base_model", base_model_name)
         mlflow.log_metrics(eval_metrics)
         mlflow.log_artifact("eval_metrics.json")
         mlflow.log_artifact(cm_path)

@@ -51,6 +51,7 @@ def main():
     )
 
     model = build_classifier(image_size=image_size, base_weights=base_weights)
+    base_model_name = "MobileNetV2"
 
     model.compile(
         optimizer=tf.keras.optimizers.Adam(lr),
@@ -68,6 +69,7 @@ def main():
             {
                 "tracking": "dagshub" if using_dagshub else "local",
                 "model": "MobileNetV2",
+                "base_model": base_model_name,
                 "img_size": str(img_size),
             }
         )
@@ -83,6 +85,7 @@ def main():
                 "lr": lr,
                 "validation_split": val_split,
                 "testing_split": test_split,
+                "base_model": base_model_name,
                 "base_weights": str(base_weights),
                 "online_augmentation": online_augmentation,
             }
